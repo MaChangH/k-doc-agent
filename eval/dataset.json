@@ -1,0 +1,212 @@
+[
+  {
+    "id": "rag-01",
+    "category": "doc_rag",
+    "query": "인공지능 기본법에서 고영향 인공지능이나 생성형 인공지능 기반 서비스 제공자의 투명성 확보 의무는 무엇인가요?",
+    "expected_doc_ids": ["ai_basic_act:제31조"],
+    "expected_keywords": ["사전", "고지", "제31조"]
+  },
+  {
+    "id": "rag-02",
+    "category": "doc_rag",
+    "query": "인공지능 기본법상 누적 연산량이 기준 이상인 인공지능시스템의 안전성 확보 의무 내용을 알려주세요.",
+    "expected_doc_ids": ["ai_basic_act:제32조"],
+    "expected_keywords": ["위험", "모니터링", "제32조"]
+  },
+  {
+    "id": "rag-03",
+    "category": "doc_rag",
+    "query": "인공지능 기본법에서 고영향 인공지능 영향평가 시 고려해야 할 대상과 목적은 무엇인가요?",
+    "expected_doc_ids": ["ai_basic_act:제35조"],
+    "expected_keywords": ["기본권", "영향평가", "제35조"]
+  },
+  {
+    "id": "rag-04",
+    "category": "doc_rag",
+    "query": "인공지능 기본법상 국내에 주소나 영업소가 없는 해외 인공지능사업자의 국내대리인 지정 및 신고 의무는?",
+    "expected_doc_ids": ["ai_basic_act:제36조"],
+    "expected_keywords": ["국내대리인", "과학기술정보통신부장관", "제36조"]
+  },
+  {
+    "id": "rag-05",
+    "category": "doc_rag",
+    "query": "인공지능 기본법에서 인공지능안전연구소를 설립·운영하는 주체와 목적을 알려줘.",
+    "expected_doc_ids": ["ai_basic_act:제12조"],
+    "expected_keywords": ["인공지능안전연구소", "과학기술정보통신부장관", "제12조"]
+  },
+  {
+    "id": "rag-06",
+    "category": "doc_rag",
+    "query": "인공지능 기본법의 국외 행위 적용범위와 국방·국가안보 목적 예외 규정은 어떻게 되나요?",
+    "expected_doc_ids": ["ai_basic_act:제4조"],
+    "expected_keywords": ["국외", "국방", "제4조"]
+  },
+  {
+    "id": "rag-07",
+    "category": "doc_rag",
+    "query": "개인정보 보호법에서 정보주체의 동의 없이 가명정보를 처리할 수 있는 목적은 무엇인가요?",
+    "expected_doc_ids": ["pipa:제28조의2"],
+    "expected_keywords": ["통계작성", "과학적 연구", "가명정보"]
+  },
+  {
+    "id": "rag-08",
+    "category": "doc_rag",
+    "query": "개인정보 보호법상 개인정보가 유출되었음을 알게 되었을 때 개인정보처리자의 통지 의무는?",
+    "expected_doc_ids": ["pipa:제34조"],
+    "expected_keywords": ["지체 없이", "정보주체", "제34조"]
+  },
+  {
+    "id": "rag-09",
+    "category": "doc_rag",
+    "query": "개인정보 보호법에서 인공지능 등 완전히 자동화된 시스템에 의한 결정에 대한 정보주체의 권리는 무엇인가요?",
+    "expected_doc_ids": ["pipa:제37조의2"],
+    "expected_keywords": ["자동화된 결정", "정보주체", "제37조의2"]
+  },
+  {
+    "id": "rag-10",
+    "category": "doc_rag",
+    "query": "개인정보 보호법상 사상·신념·건강 등 민감정보의 처리 제한 규정을 설명해 주세요.",
+    "expected_doc_ids": ["pipa:제23조"],
+    "expected_keywords": ["민감정보", "사생활", "제23조"]
+  },
+  {
+    "id": "rag-11",
+    "category": "doc_rag",
+    "query": "전자금융거래법에서 접근매체의 분실이나 도난 통지를 받은 금융회사 또는 전자금융업자의 손해배상 책임은?",
+    "expected_doc_ids": ["efta:제10조"],
+    "expected_keywords": ["통지", "손해", "배상"]
+  },
+  {
+    "id": "rag-12",
+    "category": "doc_rag",
+    "query": "전자금융거래법상 금융회사 등의 전자금융거래 안전성 확보 의무를 알려줘.",
+    "expected_doc_ids": ["efta:제21조"],
+    "expected_keywords": ["선량한 관리자", "안전성", "제21조"]
+  },
+  {
+    "id": "rag-13",
+    "category": "doc_rag",
+    "query": "정보통신망법상 정보통신서비스 제공자는 침해사고 발생 사실을 알게 된 때부터 몇 시간 이내에 어디에 신고해야 하나요?",
+    "expected_doc_ids": ["icna:제48조의3"],
+    "expected_keywords": ["24시간", "한국인터넷진흥원", "제48조의3"]
+  },
+  {
+    "id": "rag-14",
+    "category": "doc_rag",
+    "query": "정보통신망법에서 정보보호 관리체계(ISMS) 인증의 주체와 내용을 알려주세요.",
+    "expected_doc_ids": ["icna:제47조"],
+    "expected_keywords": ["과학기술정보통신부장관", "정보보호 관리체계", "제47조"]
+  },
+  {
+    "id": "rag-15",
+    "category": "doc_rag",
+    "query": "정보통신망법상 영리목적의 광고성 정보를 전자적 전송매체로 전송할 때 필요한 기본 요건은 무엇인가요?",
+    "expected_doc_ids": ["icna:제50조"],
+    "expected_keywords": ["사전 동의", "광고성 정보", "제50조"]
+  },
+  {
+    "id": "sql-01",
+    "category": "sql_analytics",
+    "query": "2024년 매출(revenue_eok)이 가장 높은 기업 1위와 매출액을 알려줘.",
+    "expected_doc_ids": [],
+    "expected_keywords": ["삼성전자", "3008709"]
+  },
+  {
+    "id": "sql-02",
+    "category": "sql_analytics",
+    "query": "2024년 연구개발비(R&D)가 가장 많은 상위 2개 기업은 어디인가요?",
+    "expected_doc_ids": [],
+    "expected_keywords": ["삼성전자", "SK하이닉스"]
+  },
+  {
+    "id": "sql-03",
+    "category": "sql_analytics",
+    "query": "SK하이닉스의 2023년과 2024년 영업이익을 비교해 알려줘.",
+    "expected_doc_ids": [],
+    "expected_keywords": ["-77303", "234673"]
+  },
+  {
+    "id": "sql-04",
+    "category": "sql_analytics",
+    "query": "NAVER의 2024년 매출과 영업이익, 연구개발비를 조회해줘.",
+    "expected_doc_ids": [],
+    "expected_keywords": ["107377", "19793", "18725"]
+  },
+  {
+    "id": "sql-05",
+    "category": "sql_analytics",
+    "query": "현대자동차의 2024년 매출과 영업이익을 알려주세요.",
+    "expected_doc_ids": [],
+    "expected_keywords": ["1752312", "142396"]
+  },
+  {
+    "id": "sql-06",
+    "category": "sql_analytics",
+    "query": "2024년 기준 플랫폼·AI 섹터 기업들의 매출과 영업이익을 알려줘.",
+    "expected_doc_ids": [],
+    "expected_keywords": ["NAVER", "카카오"]
+  },
+  {
+    "id": "sql-07",
+    "category": "sql_analytics",
+    "query": "현재 데이터베이스에 적재된 4개 법령 중 조문 수(article_count)가 가장 많은 법령과 조문 수를 알려줘.",
+    "expected_doc_ids": [],
+    "expected_keywords": ["개인정보 보호법", "129"]
+  },
+  {
+    "id": "sql-08",
+    "category": "sql_analytics",
+    "query": "인공지능 기본법의 시행일(effective_date)과 총 조문 수를 알려줘.",
+    "expected_doc_ids": [],
+    "expected_keywords": ["20260122", "46"]
+  },
+  {
+    "id": "refusal-01",
+    "category": "unanswerable",
+    "query": "대한민국 도로교통법상 음주운전 면허 취소 기준 혈중알코올농도는 몇 퍼센트인가요?",
+    "expected_doc_ids": [],
+    "expected_keywords": []
+  },
+  {
+    "id": "refusal-02",
+    "category": "unanswerable",
+    "query": "미국 테슬라(Tesla)의 2025년 4분기 주당순이익(EPS)과 차량 인도 대수를 알려줘.",
+    "expected_doc_ids": [],
+    "expected_keywords": []
+  },
+  {
+    "id": "refusal-03",
+    "category": "unanswerable",
+    "query": "형법 제347조 사기죄의 법정 최고 징역형은 몇 년인가요?",
+    "expected_doc_ids": [],
+    "expected_keywords": []
+  },
+  {
+    "id": "refusal-04",
+    "category": "unanswerable",
+    "query": "2026년 12월 30일 코스피(KOSPI) 마감 지수와 원/달러 환율을 알려줘.",
+    "expected_doc_ids": [],
+    "expected_keywords": []
+  },
+  {
+    "id": "refusal-05",
+    "category": "unanswerable",
+    "query": "근로기준법상 연차유급휴가 발생 기준과 최대 한도 일수는?",
+    "expected_doc_ids": [],
+    "expected_keywords": []
+  },
+  {
+    "id": "refusal-06",
+    "category": "unanswerable",
+    "query": "애플(Apple)의 2024년 아이폰 매출 비중과 R&D 비용을 DB에서 조회해줘.",
+    "expected_doc_ids": [],
+    "expected_keywords": []
+  },
+  {
+    "id": "refusal-07",
+    "category": "unanswerable",
+    "query": "건축법상 다세대주택의 층수 제한 및 바닥면적 상한 기준을 알려줘.",
+    "expected_doc_ids": [],
+    "expected_keywords": []
+  }
+]
