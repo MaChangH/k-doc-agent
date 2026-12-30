@@ -1,6 +1,8 @@
 # k-doc-agent — 대한민국 현행 법령 & DART 공시 Multi-Agent RAG · MCP · Live Eval & Security Gate
 
 [![CI Quality & Security Red-Team Gate](https://github.com/MaChangH/k-doc-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/MaChangH/k-doc-agent/actions/workflows/ci.yml)
+[![Interactive Eval Showcase](https://img.shields.io/badge/Live%20Eval%20Showcase-GitHub%20Pages-2563eb)](https://machangh.github.io/k-doc-agent/)
+[![Deploy to Render](https://img.shields.io/badge/Deploy%20API-Render%20Blueprint-46e3b7)](https://render.com/deploy?repo=https://github.com/MaChangH/k-doc-agent)
 
 **대한민국 법제처(`law.go.kr`) 현행 법령 4종 364개 조문**과 **상장사 DART 사업보고서 재무 공시**를 대상으로, **Hybrid RAG(BM25 + Dense + RRF + Domain Rerank)**, **LangGraph 멀티 에이전트 라우팅**, **표준 MCP 서버**, **Read-Only Text-to-SQL 샌드박스**, **실시간 3종 LLM 정량 벤치마크**, **보안 Red-Team CI Gate**를 하나로 통합한 프로덕션 지향 AI 에이전트 플랫폼입니다.
 

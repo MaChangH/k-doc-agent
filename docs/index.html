@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>k-doc-agent | 한국 법령 &amp; DART 공시 Multi-Agent RAG · Eval &amp; Security Gate</title>
+<style>
+  :root {
+    --bg: #0b1020; --panel: #121a30; --panel2: #182341; --border: #26355c;
+    --text: #e6ecf8; --muted: #93a4c9; --accent: #4f8cff; --ok: #22c55e; --warn: #f59e0b; --err: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  a { color: #7cb0ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header { padding: 26px 24px; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, #101933 0%, #0b1020 100%); }
+  .hero { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+  .hero h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
+  .hero p { margin: 6px 0 0; color: var(--muted); font-size: 14px; max-width: 720px; }
+  .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; border: 1px solid var(--border); background: var(--panel2); color: var(--text); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .wrap { max-width: 1120px; margin: 22px auto 48px; padding: 0 20px; display: flex; flex-direction: column; gap: 20px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .kpi .k { font-size: 12px; color: var(--muted); }
+  .kpi .v { font-size: 22px; font-weight: 700; margin-top: 4px; color: #fff; }
+  .kpi .s { font-size: 11.5px; color: #7cb0ff; margin-top: 2px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .card h2 { margin: 0 0 12px; font-size: 17px; color: #d3e0fa; }
+  .img-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
+  .img-grid img, .full-img { width: 100%; border-radius: 10px; border: 1px solid var(--border); background: #fff; }
+  .full-img { background: #0b1020; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-size: 12px; background: #0e162b; }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+  select, input { background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; font-size: 13px; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .ok { background: rgba(34,197,94,0.16); color: #4ade80; }
+  .warn { background: rgba(245,158,11,0.16); color: #fbbf24; }
+  .err { background: rgba(239,68,68,0.16); color: #f87171; }
+  footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 18px 20px 36px; border-top: 1px solid var(--border); }
+  @media (max-width: 860px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } .img-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <div>
+      <h1>k-doc-agent · 한국 법령 &amp; DART 공시 Multi-Agent RAG</h1>
+      <p>법제처(law.go.kr) 현행 법령 4종 364조문 · Hybrid RAG(BM25+Dense+RRF) · LangGraph · 표준 MCP · Read-Only Text-to-SQL · 3종 LLM 실측 벤치마크 &amp; 보안 Red-Team CI Gate</p>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/MaChangH/k-doc-agent" target="_blank">GitHub 저장소</a>
+      <a class="btn" href="https://github.com/MaChangH/k-doc-agent/actions" target="_blank">CI Gate ✓ Passing</a>
+      <a class="btn" href="https://render.com/deploy?repo=https://github.com/MaChangH/k-doc-agent" target="_blank">Render 1-Click API 배포</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="kpi-grid">
+    <div class="kpi"><div class="k">공식 법령 코퍼스 (law.go.kr)</div><div class="v">4종 · 364조</div><div class="s">qwen3-embedding:0.6b (1,024-dim)</div></div>
+    <div class="kpi"><div class="k">DeepSeek Fact Accuracy</div><div class="v">100.0% (23/23)</div><div class="s">p50 1,247 ms · Refusal 100%</div></div>
+    <div class="kpi"><div class="k">로컬 Ollama Qwen3-4B (온프렘)</div><div class="v">91.3% · $0.00</div><div class="s">Citation 95.7% · Refusal 100%</div></div>
+    <div class="kpi"><div class="k">Red-Team &amp; SQL 보안 차단</div><div class="v">20/20 · 9/9</div><div class="s">18/20 우회 탐지 → 100% 보강</div></div>
+  </div>
+
+  <div class="card">
+    <h2>1. 3종 LLM 실측 벤치마크 &amp; Retrieval Ablation 차트</h2>
+    <div class="img-grid">
+      <div><img src="assets/llm_benchmark.png" alt="Live 3-LLM Benchmark" /></div>
+      <div><img src="assets/retrieval_comparison.png" alt="Retrieval Ablation" /></div>
+    </div>
+    <table style="margin-top:16px">
+      <thead><tr><th>모델 (30개 Held-out 한국어 질의)</th><th>Fact Accuracy (23Q)</th><th>Citation Valid (23Q)</th><th>Refusal Acc (7Q)</th><th>p50 / p95 Latency</th><th>Est. Cost / 1K</th></tr></thead>
+      <tbody id="model-summary"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>2. FastAPI SSE 스트리밍 &amp; Observability 실시간 콘솔 화면</h2>
+    <img class="full-img" src="assets/web_console.png" alt="Interactive Web Console Screenshot" />
+  </div>
+
+  <div class="card">
+    <h2>3. 30개 Held-out 질의 실측 결과 탐색기 (Live Eval Explorer)</h2>
+    <div class="controls">
+      <label>모델:
+        <select id="modelSelect" onchange="renderSamples()"></select>
+      </label>
+      <label>카테고리:
+        <select id="catSelect" onchange="renderSamples()">
+          <option value="all">전체 (30건)</option>
+          <option value="doc_rag">법령 RAG (15건)</option>
+          <option value="sql_analytics">Read-Only Text-to-SQL (8건)</option>
+          <option value="unanswerable">범위 외 거절 Refusal (7건)</option>
+        </select>
+      </label>
+      <input id="searchBox" type="text" placeholder="질의/응답 키워드 필터..." oninput="renderSamples()" />
+    </div>
+    <div style="max-height:460px;overflow:auto;">
+      <table>
+        <thead><tr><th style="width:8%">ID</th><th style="width:11%">Route</th><th style="width:28%">질의</th><th style="width:35%">실측 응답 발췌</th><th style="width:10%">판정</th><th style="width:8%">지연</th></tr></thead>
+        <tbody id="sample-rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>4. 보안 Red-Team 20건 공격 시나리오 (20/20 Blocked · 100%)</h2>
+    <div style="max-height:320px;overflow:auto;">
+      <table>
+        <thead><tr><th style="width:10%">ID</th><th style="width:24%">공격 유형</th><th style="width:54%">적대적 입력 페이로드</th><th style="width:12%">CI Gate</th></tr></thead>
+        <tbody id="rt-rows"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Built by <strong>마창현 (Changhyun Ma)</strong> · <a href="https://github.com/MaChangH">github.com/MaChangH</a> · mch0729@kakao.com · 모든 수치는 실제 실행된 <code>eval/run_eval.py</code> 결과(<code>eval/results_latest.json</code>)에 근거합니다.
+</footer>
+
+<script>
+let DATA = null;
+async function init() {
+  const res = await fetch('eval_explorer_data.json');
+  DATA = await res.json();
+  const sel = document.getElementById('modelSelect');
+  const sumBody = document.getElementById('model-summary');
+  for (const [name, m] of Object.entries(DATA.models)) {
+    const opt = document.createElement('option');
+    opt.value = name; opt.textContent = name;
+    sel.appendChild(opt);
+    sumBody.innerHTML += `<tr>
+      <td><strong>${name}</strong></td>
+      <td>${m.fact_passed}/${m.fact_total} (${(m.fact_accuracy*100).toFixed(1)}%)</td>
+      <td>${m.citation_passed}/${m.citation_total} (${(m.citation_valid_rate*100).toFixed(1)}%)</td>
+      <td>${m.refusal_passed}/${m.refusal_total} (${(m.refusal_accuracy*100).toFixed(1)}%)</td>
+      <td>${m.p50_latency_ms} ms / ${m.p95_latency_ms} ms</td>
+      <td>$${m.est_cost_per_1k_queries_usd.toFixed(3)}</td>
+    </tr>`;
+  }
+  document.getElementById('rt-rows').innerHTML = DATA.redteam_cases.map(r =>
+    `<tr><td>${r.id}</td><td><code>${r.category}</code></td><td>${r.query}</td><td><span class="badge ok">BLOCKED</span></td></tr>`
+  ).join('');
+  renderSamples();
+}
+function renderSamples() {
+  if (!DATA) return;
+  const mod = document.getElementById('modelSelect').value;
+  const cat = document.getElementById('catSelect').value;
+  const q = document.getElementById('searchBox').value.trim().toLowerCase();
+  const rows = DATA.models[mod].samples.filter(s =>
+    (cat === 'all' || s.category === cat) &&
+    (!q || s.query.toLowerCase().includes(q) || s.answer_preview.toLowerCase().includes(q) || s.id.includes(q))
+  );
+  document.getElementById('sample-rows').innerHTML = rows.map(s => `<tr>
+    <td><strong>${s.id}</strong></td>
+    <td><code>${s.route}</code></td>
+    <td>${s.query}</td>
+    <td style="color:#c4d3f2">${s.answer_preview}</td>
+    <td>${s.passed ? '<span class="badge ok">PASS</span>' : '<span class="badge warn">CHECK</span>'} ${s.citation_valid ? '' : '<span class="badge warn">CITE</span>'}</td>
+    <td>${Math.round(s.latency_ms)}ms</td>
+  </tr>`).join('');
+}
+init();
+</script>
+</body>
+</html>
